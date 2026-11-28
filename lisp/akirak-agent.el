@@ -31,6 +31,7 @@
 
 (require 'cl-lib)
 (require 'subr-x)
+(require 'vc-git)
 
 (defcustom akirak-agent-skills-dir ".agents/skills"
   "Default relative path for a project-local skill directory."
@@ -43,12 +44,24 @@
   :type 'directory
   :group 'akirak)
 
+(defun akirak-agent--yaml-unquote (value)
+  "Return VALUE with the quotes of a quoted YAML scalar removed."
+  (cond
+   ((string-match "\\`\"\\(.*\\)\"\\'" value)
+    (thread-last (match-string 1 value)
+      (string-replace "\\\"" "\"")
+      (string-replace "\\\\" "\\")))
+   ((string-match "\\`'\\(.*\\)'\\'" value)
+    (string-replace "''" "'" (match-string 1 value)))
+   (t value)))
+
 (defun akirak-agent-parse-yaml-header ()
   "Parse YAML front matter in the current buffer into an alist.
 
 The function expects the buffer to begin with a Markdown-style front
 matter block delimited by lines containing only `---'.  Each non-empty
-line inside the block must be a simple `key: value' pair.  The returned
+line inside the block must be a simple `key: value' pair.  Values that
+are wrapped in single or double quotes are unquoted.  The returned
 alist uses interned symbols as keys."
   (save-excursion
     (goto-char (point-min))
@@ -59,7 +72,7 @@ alist uses interned symbols as keys."
         (dolist (line (split-string (match-string 1) "\n" t))
           (when (string-match "\\`\\([^:#[:space:]][^:]*\\):[ \t]*\\(.*\\)\\'" line)
             (push (cons (intern (match-string 1 line))
-                        (match-string 2 line))
+                        (akirak-agent--yaml-unquote (match-string 2 line)))
                   alist)))
         (nreverse alist)))))
 
@@ -133,6 +146,105 @@ be nil, a relative path string, or a list of relative path components."
                            (cons 'annotation-function #'annotator)))
              (complete-with-action action candidates string pred))))
       (completing-read prompt #'completion nil t))))
+
+(defun akirak-agent--default-skills-directory ()
+  "Return the default directory for project-local skills."
+  (let ((root (or (vc-git-root default-directory)
+                  (expand-file-name default-directory))))
+    (apply #'file-name-concat root (ensure-list akirak-agent-skills-dir))))
+
+(defun akirak-agent--yaml-quote (string)
+  "Return STRING as a double-quoted YAML scalar."
+  (format "\"%s\""
+          (thread-last string
+            (string-replace "\\" "\\\\")
+            (string-replace "\"" "\\\""))))
+
+(defun akirak-agent--skill-title (name)
+  "Return a display title derived from skill NAME."
+  (capitalize (replace-regexp-in-string "[-_.]+" " " name)))
+
+;;;###autoload
+(defun akirak-agent-init-skill (directory name description short-description)
+  "Initialize a new agent skill in DIRECTORY.
+
+The skill is created as DIRECTORY/NAME, holding SKILL.md with a YAML
+front matter block and an `agents/openai.yaml' manifest for Codex.  NAME
+must be a slug, because it becomes both the directory name and the name
+that agents use to invoke the skill.  SHORT-DESCRIPTION is an imperative
+phrase, such as `Initialize Dependabot for a repository'.  When it is
+empty, a title derived from NAME is used instead, and the manifest
+prompt invokes the skill without a clause.
+
+Return the created skill directory."
+  (interactive
+   (let* ((directory (read-directory-name
+                      "Skills directory: "
+                      (akirak-agent--default-skills-directory)))
+          (name (string-trim (read-string "Skill name: ")))
+          (description (string-trim (read-string "Description: ")))
+          (short-description (string-trim (read-string "Short description: "))))
+     (list directory name description short-description)))
+  (unless (string-match-p "\\`[A-Za-z0-9][A-Za-z0-9._-]*\\'" name)
+    (user-error "Invalid skill name %s: use letters, digits, dots, dashes, and underscores"
+                name))
+  (when (string-empty-p description)
+    (user-error "A skill needs a description, because agents select skills by it"))
+  (let* ((skill-dir (file-name-concat (expand-file-name directory) name))
+         (skill-file (file-name-concat skill-dir "SKILL.md"))
+         (title (akirak-agent--skill-title name))
+         (given-short-description (string-trim short-description))
+         (short-description (if (string-empty-p given-short-description)
+                                title
+                              given-short-description))
+         (clause (string-remove-suffix "." given-short-description))
+         (default-prompt (if (string-empty-p clause)
+                             (format "Use $%s." name)
+                           (format "Use $%s to %s%s."
+                                   name
+                                   (downcase (substring clause 0 1))
+                                   (substring clause 1))))
+         (copyright (format "Copyright (C) %s %s"
+                            (format-time-string "%Y")
+                            (if (string-empty-p user-full-name)
+                                (getenv "USER")
+                              user-full-name))))
+    (when (file-exists-p skill-dir)
+      (user-error "Skill directory already exists: %s" skill-dir))
+    (make-directory (file-name-concat skill-dir "agents") t)
+    (with-temp-file skill-file
+      (insert (format (concat "---\n"
+                              "name: %s\n"
+                              "description: %s\n"
+                              "metadata:\n"
+                              "  short-description: %s\n"
+                              "---\n\n")
+                      name
+                      (akirak-agent--yaml-quote description)
+                      (akirak-agent--yaml-quote short-description))
+              (format "<!-- %s\nSPDX-License-Identifier: GPL-3.0-or-later\n-->\n\n"
+                      copyright)
+              (format "# %s\n\n## Workflow\n\n1. \n" title)))
+    (with-temp-file (file-name-concat skill-dir "agents" "openai.yaml")
+      (insert (format (concat "# %s\n"
+                              "# SPDX-License-Identifier: GPL-3.0-or-later\n"
+                              "interface:\n"
+                              "  display_name: %s\n"
+                              "  short_description: %s\n"
+                              "  default_prompt: %s\n"
+                              "\n"
+                              "policy:\n"
+                              "  allow_implicit_invocation: true\n")
+                      copyright
+                      (akirak-agent--yaml-quote title)
+                      (akirak-agent--yaml-quote short-description)
+                      (akirak-agent--yaml-quote default-prompt))))
+    (find-file skill-file)
+    (goto-char (point-max))
+    (forward-line -1)
+    (end-of-line)
+    (message "Created skill %s" skill-dir)
+    skill-dir))
 
 (provide 'akirak-agent)
 ;;; akirak-agent.el ends here
