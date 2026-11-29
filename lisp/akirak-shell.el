@@ -42,6 +42,7 @@
   ;; See the customization of `display-buffer-alist'.
   '("codex"
     "claude"
+    "omp"
     "pi"
     "devin")
   ""
@@ -203,6 +204,7 @@ the original minor mode."
    :if akirak-shell-project-directory
    ("c" "Claude" akirak-shell-project-for-claude)
    ("p" "Pi" akirak-shell-project-for-pi)
+   ("O" "omp" akirak-shell-project-for-omp)
    ("k" "Copilot" akirak-copilot-cli-transient)
    ;; ("s" "opencode" akirak-opencode-shell)
    ;; ("g" "Gemini" akirak-gemini-cli-shell)
@@ -408,7 +410,7 @@ the original minor mode."
     (user-error "No live process"))
   (akirak-shell-send-event-to-buffer buffer
     (pcase (akirak-shell-detect-buffer-program buffer)
-      ((or `codex `pi)
+      ((or `codex `omp `pi)
        (akirak-shell-send-event-to-buffer buffer ?\C-d))
       (_
        (user-error "Cannot exit this program")))))
@@ -436,6 +438,10 @@ the original minor mode."
 ;;;###autoload (autoload 'akirak-shell-project-for-pi "akirak-shell" nil 'interactive)
 (defalias 'akirak-shell-project-for-pi
   #'akirak-pi-transient)
+
+;;;###autoload (autoload 'akirak-shell-project-for-omp "akirak-shell" nil 'interactive)
+(defalias 'akirak-shell-project-for-omp
+  #'akirak-omp-transient)
 
 (defun akirak-shell-project-for-devin ()
   (interactive)
@@ -571,7 +577,7 @@ the original minor mode."
             (eat-term-send-string-as-yank
              eat-terminal
              (akirak-shell--preprocess-claude-input input)))
-           (`pi
+           ((or `omp `pi)
             (eat-term-send-string-as-yank
              eat-terminal
              (akirak-shell--preprocess-pi-input input)))
@@ -629,6 +635,8 @@ the original minor mode."
      'aider)
     (`("claude" . ,_)
      'claude)
+    (`("omp" . ,_)
+     'omp)
     (`("pi" . ,_)
      'pi)
     (`("copilot" . ,_)
@@ -647,6 +655,9 @@ the original minor mode."
     (`codex
      (require 'akirak-codex)
      (akirak-codex-buffer-status buffer))
+    (`omp
+     (require 'akirak-omp)
+     (akirak-omp-buffer-status buffer))
     (`pi
      (require 'akirak-pi)
      (akirak-pi-buffer-status buffer))
@@ -693,7 +704,11 @@ the original minor mode."
       (concat string "\n"))))
 
 (defun akirak-shell--preprocess-pi-input (string)
-  (eat-term-send-string-as-yank eat-terminal string))
+  "Return STRING for pasting into a Pi-style TUI composer.
+
+Pi and omp accept bracketed pastes verbatim, so the caller can simply yank
+STRING into the terminal without transforming it."
+  string)
 
 (defun akirak-shell--eat-send-opencode-input (eat-terminal string)
   (let ((n 0))
