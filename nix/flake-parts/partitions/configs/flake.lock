@@ -481,6 +481,22 @@
         "type": "github"
       }
     },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795962716,
+        "narHash": "sha256-zSTPPKKHqIUP6wuTnUIVAudiBkyABNVHiwRk3flawY8=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -870,6 +886,7 @@
         "denix": "denix",
         "flake-pins": "flake-pins",
         "llm-agents": "llm-agents",
+        "mattpocock-skills": "mattpocock-skills",
         "nix-sterling": "nix-sterling",
         "playwright-cli": "playwright-cli",
         "pstack-claude": "pstack-claude",

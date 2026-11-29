@@ -1,3 +1,4 @@
+# Assisted-by: pi:deepseek-v4.1-flash
 {
   paths,
   overlay,
@@ -30,6 +31,7 @@ let
       };
 
       agent-plugins = {
+        mattpocock-skills = inputs.mattpocock-skills.outPath;
         pstack-claude = inputs.pstack-claude.outPath;
       };
 

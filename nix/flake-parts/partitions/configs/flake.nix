@@ -43,6 +43,10 @@
       url = "github:michael-denyer/pstack-claude";
       flake = false;
     };
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
 
     # Don't override the nixpkgs input so I can utilize the binary cache.
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
