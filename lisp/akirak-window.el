@@ -770,7 +770,8 @@ Otherwise, it calls `akirak-window-duplicate-state'."
   (akirak-window--with-each-non-file-buffer-window
    (pcase (and (featurep 'akirak-shell)
                (akirak-shell-detect-buffer-program (current-buffer)))
-     (`pi
+     ((or `pi
+          `claude)
       ;; Send Ctrl+End
       (eat-term-send-string eat-terminal "\e[1;5F"))
      (_
