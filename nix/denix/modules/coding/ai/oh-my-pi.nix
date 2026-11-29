@@ -2,6 +2,7 @@
   delib,
   pkgs,
   lib,
+  host,
   ...
 }:
 delib.module {
@@ -10,8 +11,7 @@ delib.module {
   options =
     with delib;
     moduleOptions {
-      # Not using on desktop for now.
-      enable = boolOption false;
+      enable = boolOption host.codingFeatured;
 
       # currently only available from llm-agents.nix
       package = packageOption (
