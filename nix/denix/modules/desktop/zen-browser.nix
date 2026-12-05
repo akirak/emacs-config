@@ -16,7 +16,7 @@ delib.module {
 
   myconfig.ifEnabled = {
     browser.enable = true;
-    # Set browser.desktopFile if available.
+    browser.desktopFile = "zen-beta.desktop";
   };
 
   home.always.imports = [
