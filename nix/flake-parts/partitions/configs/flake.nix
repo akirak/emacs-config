@@ -32,6 +32,8 @@
       inputs.nixpkgs.follows = "flake-pins/unstable";
     };
 
+    iets.url = "github:numtide/iets";
+
     # dux-shell
     dank-niri-windows = {
       url = "github:rochacbruno/DankNiriWindows";
