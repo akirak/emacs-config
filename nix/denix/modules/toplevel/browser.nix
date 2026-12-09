@@ -16,6 +16,7 @@ delib.module {
       xdg.mime = {
         enable = true;
         defaultApplications = {
+          "application/pdf" = cfg.desktopFile;
           "text/html" = cfg.desktopFile;
           "x-scheme-handler/http" = cfg.desktopFile;
           "x-scheme-handler/https" = cfg.desktopFile;

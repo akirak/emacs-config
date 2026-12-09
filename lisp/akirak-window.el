@@ -139,7 +139,7 @@ Based on `display-buffer-split-below-and-attach' in pdf-utils.el."
 (defun akirak-window--left-sidebar-width (buffer)
   "Determine the width of a new left side bar to display BUFFER."
   (let ((max-cols (akirak-window--max-column buffer :skip-first-line t)))
-    (max 20 (min (1+ max-cols) 60))))
+    (max 40 (min (1+ max-cols) 60))))
 
 ;;;###autoload
 (defun akirak-window-display-as-right-sidebar (buffer &optional alist)
@@ -768,8 +768,15 @@ Otherwise, it calls `akirak-window-duplicate-state'."
 (defun akirak-window-display-buffer-ends ()
   (interactive)
   (akirak-window--with-each-non-file-buffer-window
-   (goto-char (point-max))
-   (recenter-top-bottom -2)))
+   (pcase (and (featurep 'akirak-shell)
+               (akirak-shell-detect-buffer-program (current-buffer)))
+     ((or `pi
+          `claude)
+      ;; Send Ctrl+End
+      (eat-term-send-string eat-terminal "\e[1;5F"))
+     (_
+      (goto-char (point-max))
+      (recenter-top-bottom -2)))))
 
 ;;;###autoload
 (defun akirak-window-display-buffer-starts ()

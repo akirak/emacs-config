@@ -32,6 +32,8 @@
       inputs.nixpkgs.follows = "flake-pins/unstable";
     };
 
+    iets.url = "github:numtide/iets";
+
     # dux-shell
     dank-niri-windows = {
       url = "github:rochacbruno/DankNiriWindows";
@@ -41,6 +43,10 @@
     # Agent skills and extensions
     pstack-claude = {
       url = "github:michael-denyer/pstack-claude";
+      flake = false;
+    };
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
       flake = false;
     };
 

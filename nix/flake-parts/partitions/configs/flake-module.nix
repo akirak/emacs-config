@@ -1,3 +1,4 @@
+# Assisted-by: pi:deepseek-v4.1-flash
 {
   paths,
   overlay,
@@ -17,6 +18,7 @@ let
       nix-index = inputs.nix-index-database.packages.${system}.nix-index-with-db;
       zen-browser = inputs.zen-browser.packages.${system}.default;
       tix = inputs.tix.packages.${system}.default;
+      iets = inputs.iets.packages.${system}.default;
       playwright-cli = inputs.playwright-cli.packages.${system}.default;
 
       inherit (inputs.nix-sterling.packages.${system})
@@ -30,6 +32,7 @@ let
       };
 
       agent-plugins = {
+        mattpocock-skills = inputs.mattpocock-skills.outPath;
         pstack-claude = inputs.pstack-claude.outPath;
       };
 
