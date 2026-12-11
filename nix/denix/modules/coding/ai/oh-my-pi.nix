@@ -32,6 +32,12 @@ delib.module {
 
         config = attrsOption { };
       };
+
+      extensions = attrsOfOption (submodule {
+        options = {
+          source = noNullDefault (pathOption null);
+        };
+      }) { };
     };
 
   home.ifEnabled =
@@ -57,9 +63,12 @@ delib.module {
         ".omp/agent/config.yml" = lib.mkIf hasConfig {
           source = writeYAML "config.yml" cfg.settings.config;
         };
-
-        # Extensions
-        # ".omp/agent/extensions/my-ext.ts".source = writeYAML "extensions/my-ext.ts" { };
-      };
+      }
+      // lib.mapAttrs' (
+        name: extension:
+        lib.nameValuePair ".omp/agent/extensions/${name}" {
+          inherit (extension) source;
+        }
+      ) cfg.extensions;
     };
 }
