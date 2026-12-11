@@ -212,6 +212,7 @@ Return the created skill directory."
     (when (file-exists-p skill-dir)
       (user-error "Skill directory already exists: %s" skill-dir))
     (make-directory (file-name-concat skill-dir "agents") t)
+    ;; REUSE-IgnoreStart
     (with-temp-file skill-file
       (insert (format (concat "---\n"
                               "name: %s\n"
@@ -239,6 +240,7 @@ Return the created skill directory."
                       (akirak-agent--yaml-quote title)
                       (akirak-agent--yaml-quote short-description)
                       (akirak-agent--yaml-quote default-prompt))))
+    ;; REUSE-IgnoreEnd
     (find-file skill-file)
     (goto-char (point-max))
     (forward-line -1)
