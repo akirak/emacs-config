@@ -11,7 +11,7 @@ delib.module {
   options =
     with delib;
     moduleOptions {
-      enable = boolOption host.codingFeatured;
+      enable = boolOption false;
 
       src = pathOption pkgs.agent-plugins.mattpocock-skills;
 

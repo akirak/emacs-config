@@ -11,7 +11,7 @@ delib.module {
   options =
     with delib;
     moduleOptions {
-      enable = boolOption false;
+      enable = boolOption host.codingFeatured;
 
       src = pathOption pkgs.agent-plugins.pstack-claude;
 
