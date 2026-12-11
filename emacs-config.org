@@ -1626,6 +1626,21 @@ Notes:
     (:set help-window-keep-selected t)
     (keymap-set help-map "C-h" nil))
 #+end_src
+*** help-at-pt
+:PROPERTIES:
+:CREATED_TIME: [2026-12-11 Fri 23:59]
+:END:
+
+#+begin_src emacs-lisp
+  (setup help-at-pt
+    (:global-keymap
+     "<remap> <display-local-help>"
+     (defun akirak/display-local-help ()
+       (interactive)
+       (if-let* ((number (thing-at-point 'number)))
+           (message "%s" (format-time-string "%FT%H:%M:%S" number))
+         (call-interactively 'display-local-help)))))
+#+end_src
 *** hippie-exp
 :PROPERTIES:
 :CREATED_TIME: [2023-06-26 Mon 23:02]
