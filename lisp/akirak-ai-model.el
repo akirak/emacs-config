@@ -27,7 +27,7 @@ or one of its variants."
           (let ((buffer (url-retrieve-synchronously akirak-ai-model-url
                                                     t t 5)))
             (unless (buffer-live-p buffer)
-              (signal 'fetch-ai-model failed))
+              (signal 'fetch-ai-model 'failed))
             (unwind-protect
                 (with-current-buffer buffer
                   (when (bound-and-true-p url-http-end-of-headers)
