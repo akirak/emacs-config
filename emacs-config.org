@@ -7621,8 +7621,9 @@ Emulate A Terminal, in a region, in a buffer and in Eshell
   (setup (:package eat)
     (:set eat-kill-buffer-on-exit t
           ;; https://www.jamescherti.com/emacs-terminal-performance-vterm-eat-ansi-term-ghostel/
-          eat-minimum-latency 0.01
-          eat-maximum-latency 0.05
+          ;; Increased the values for oh-my-pi
+          eat-minimum-latency 0.02
+          eat-maximum-latency 0.2
           eat-term-scrollback-size (* 64 1024)
           eat-enable-shell-prompt-annotation nil)
 
