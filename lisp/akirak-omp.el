@@ -33,6 +33,7 @@
 
 ;;; Code:
 
+(require 'akirak-agent)
 (require 'akirak-transient)
 (require 'akirak-shell)
 (require 'akirak-ai-model)
@@ -429,6 +430,13 @@ the models of every models.dev provider."
   :variable 'akirak-omp-no-tools
   :description "No tools")
 
+(defvar akirak-omp-plugins nil)
+
+(transient-define-infix akirak-omp-set-plugins ()
+  :class 'akirak-agent-plugin-dirs-variable
+  :variable 'akirak-omp-plugins
+  :description "Plugins")
+
 ;;;###autoload (autoload 'akirak-omp-transient "akirak-omp" nil 'interactive)
 (transient-define-prefix akirak-omp-transient ()
   "Start an omp session in the current project."
@@ -439,6 +447,7 @@ the models of every models.dev provider."
    ("-s" akirak-omp-set-models-scope)
    ("-T" akirak-omp-set-tools)
    ("-n" akirak-omp-toggle-no-tools)
+   ("-P" akirak-omp-set-plugins)
    ("-c" "Continue" "--continue")
    ("-r" "Resume" "--resume")
    ("-N" "No session" "--no-session")]

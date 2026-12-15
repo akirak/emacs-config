@@ -443,11 +443,9 @@ the original minor mode."
 (defalias 'akirak-shell-project-for-omp
   #'akirak-omp-transient)
 
-(defun akirak-shell-project-for-devin ()
-  (interactive)
-  (let ((root (akirak-shell-project-directory)))
-    (akirak-shell-eat-new :dir root
-                          :command (list "devin"))))
+;;;###autoload (autoload 'akirak-shell-project-for-devin "akirak-shell" nil 'interactive)
+(defalias 'akirak-shell-project-for-devin
+  #'akirak-devin-transient)
 
 (defun akirak-shell-project-directory ()
   (require 'akirak-org-git)

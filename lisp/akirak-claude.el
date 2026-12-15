@@ -1,11 +1,19 @@
 ;;; akirak-claude.el --- Claude support -*- lexical-binding: t -*-
 
+(require 'akirak-agent)
 (require 'akirak-shell)
 (require 'transient)
 
 ;;;; Transient
 
 (defvar akirak-claude-directory nil)
+
+(defvar akirak-claude-plugins nil)
+
+(transient-define-infix akirak-claude-set-plugins ()
+  :class 'akirak-agent-plugin-dirs-variable
+  :variable 'akirak-claude-plugins
+  :description "Plugins")
 
 ;;;###autoload (autoload 'akirak-claude-code-shell "akirak-claude" nil 'interactive)
 (transient-define-prefix akirak-claude-code-shell ()
@@ -15,7 +23,8 @@
    ("-c" "Continue" "--continue")
    ("-r" "Resume" "--resume")
    ("-m" "Model" "--model=" :choices ("sonnet"
-                                      "opus"))]
+                                      "opus"))
+   ("-P" akirak-claude-set-plugins)]
   ["Actions"
    :class transient-row
    ("c" "Start a new session" akirak-claude--open-shell)
