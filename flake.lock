@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "copeanddrag": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791991327,
+        "narHash": "sha256-6nyhqoZmN5U1ia+zZxvA3zshbOC1mpMjuvW3X3a8v9U=",
+        "owner": "sidprasad",
+        "repo": "copeanddrag",
+        "rev": "1158ffc7d2faa10a045a4dd4794e93c8c5b49d6c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sidprasad",
+        "repo": "copeanddrag",
+        "type": "github"
+      }
+    },
     "elisp-helpers": {
       "inputs": {
         "fromElisp": "fromElisp"
@@ -184,6 +200,22 @@
         "type": "github"
       }
     },
+    "forge": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794071494,
+        "narHash": "sha256-2VzKtvmiue5jNbZyyHvTKnyqmD29mI7uzW3ODxKXkAo=",
+        "owner": "tnelson",
+        "repo": "Forge",
+        "rev": "326400a735540d25f697336c7efbacd215b1800e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tnelson",
+        "repo": "Forge",
+        "type": "github"
+      }
+    },
     "fromElisp": {
       "flake": false,
       "locked": {
@@ -236,6 +268,29 @@
       "original": {
         "owner": "LnL7",
         "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
+    "nix-sterling": {
+      "inputs": {
+        "copeanddrag": "copeanddrag",
+        "forge": "forge",
+        "nixpkgs": [
+          "flake-pins",
+          "unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794631464,
+        "narHash": "sha256-ZNy8LuqahZUxb/jMBOZYdd/g3MPuiqyeavuVIx2Wf80=",
+        "owner": "akirak",
+        "repo": "nix-sterling",
+        "rev": "ac5821db100e285ea9701a0cc10c84aeb68dc07d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "akirak",
+        "repo": "nix-sterling",
         "type": "github"
       }
     },
@@ -440,6 +495,7 @@
       "inputs": {
         "flake-parts": "flake-parts",
         "flake-pins": "flake-pins",
+        "nix-sterling": "nix-sterling",
         "nixpkgs": [
           "flake-pins",
           "nixpkgs"
