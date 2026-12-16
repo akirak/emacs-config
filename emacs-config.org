@@ -1626,6 +1626,21 @@ Notes:
     (:set help-window-keep-selected t)
     (keymap-set help-map "C-h" nil))
 #+end_src
+*** help-at-pt
+:PROPERTIES:
+:CREATED_TIME: [2026-12-11 Fri 23:59]
+:END:
+
+#+begin_src emacs-lisp
+  (setup help-at-pt
+    (:global-keymap
+     "<remap> <display-local-help>"
+     (defun akirak/display-local-help ()
+       (interactive)
+       (if-let* ((number (thing-at-point 'number)))
+           (message "%s" (format-time-string "%FT%H:%M:%S" number))
+         (call-interactively 'display-local-help)))))
+#+end_src
 *** hippie-exp
 :PROPERTIES:
 :CREATED_TIME: [2023-06-26 Mon 23:02]
@@ -7606,8 +7621,9 @@ Emulate A Terminal, in a region, in a buffer and in Eshell
   (setup (:package eat)
     (:set eat-kill-buffer-on-exit t
           ;; https://www.jamescherti.com/emacs-terminal-performance-vterm-eat-ansi-term-ghostel/
-          eat-minimum-latency 0.01
-          eat-maximum-latency 0.05
+          ;; Increased the values for oh-my-pi
+          eat-minimum-latency 0.02
+          eat-maximum-latency 0.2
           eat-term-scrollback-size (* 64 1024)
           eat-enable-shell-prompt-annotation nil)
 

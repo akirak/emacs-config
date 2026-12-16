@@ -10,6 +10,11 @@
     # Use a pinned version of Emacs executable
     flake-pins.url = "github:akirak/flake-pins";
 
+    nix-sterling = {
+      url = "github:akirak/nix-sterling";
+      inputs.nixpkgs.follows = "flake-pins/unstable";
+    };
+
     twist.url = "github:emacs-twist/twist.nix";
     org-babel.url = "github:emacs-twist/org-babel";
 
@@ -99,6 +104,12 @@
             {
               emacs-git-pgtk = inputs.flake-pins.packages.${system}.emacs-pgtk;
               emacs-git = inputs.flake-pins.packages.${system}.emacs;
+
+              inherit (inputs.nix-sterling.packages.${system})
+                forge
+                sterling-alloy
+                sterling-forge
+                ;
 
               emacs-env = makeEmacsEnvWithPkgs final {
                 emacsPackage = inputs.flake-pins.packages.${system}.emacs-pgtk;
@@ -230,8 +241,6 @@
                     update-elisp-lock = pkgs.callPackage ./nix/lib/updateElispLock.nix {
                       lockDirName = "lock";
                     };
-
-                    update-ai-models = pkgs.callPackage ./nix/lib/writeAiModels.nix { };
 
                     emacs-pgtk-on-tmpdir = runInTmpdir (
                       pkgs.emacs-env.override {

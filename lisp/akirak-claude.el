@@ -1,11 +1,19 @@
 ;;; akirak-claude.el --- Claude support -*- lexical-binding: t -*-
 
+(require 'akirak-agent)
 (require 'akirak-shell)
 (require 'transient)
 
 ;;;; Transient
 
 (defvar akirak-claude-directory nil)
+
+(defvar akirak-claude-plugins nil)
+
+(transient-define-infix akirak-claude-set-plugins ()
+  :class 'akirak-agent-plugin-dirs-variable
+  :variable 'akirak-claude-plugins
+  :description "Plugins")
 
 ;;;###autoload (autoload 'akirak-claude-code-shell "akirak-claude" nil 'interactive)
 (transient-define-prefix akirak-claude-code-shell ()
@@ -15,7 +23,8 @@
    ("-c" "Continue" "--continue")
    ("-r" "Resume" "--resume")
    ("-m" "Model" "--model=" :choices ("sonnet"
-                                      "opus"))]
+                                      "opus"))
+   ("-P" akirak-claude-set-plugins)]
   ["Actions"
    :class transient-row
    ("c" "Start a new session" akirak-claude--open-shell)
@@ -32,28 +41,6 @@
                           :command (cons "claude" args))))
 
 ;;;; Other commands
-
-(defcustom akirak-claude-code-default-options
-  ;; I don't have Claude Max at present
-  '("--model=sonnet")
-  "Default command line options for Claude Code."
-  :type '(repeat string))
-
-;;;###autoload
-(defun akirak-claude-code-default ()
-  (interactive)
-  (let* ((root (akirak-shell-project-directory))
-         (buffers (seq-filter (apply-partially #'akirak-shell-buffer-in-dir-p root)
-                              (buffer-list))))
-    (if buffers
-        (let ((buffer (completing-read "Shell: " (mapcar #'buffer-name buffers)
-                                       nil t)))
-          (pop-to-buffer buffer))
-      (akirak-shell-eat-new :dir root
-                            :command (cons "claude" akirak-claude-code-default-options)
-                            :name (concat "claude-"
-                                          (file-name-nondirectory
-                                           (directory-file-name root)))))))
 
 (defun akirak-claude-recent-output-to-org (buffer n)
   (with-temp-buffer

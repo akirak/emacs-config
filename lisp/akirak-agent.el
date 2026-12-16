@@ -29,6 +29,7 @@
 
 ;;; Code:
 
+(require 'akirak-transient)
 (require 'cl-lib)
 (require 'subr-x)
 (require 'vc-git)
@@ -43,6 +44,59 @@
   ""
   :type 'directory
   :group 'akirak)
+
+(defcustom akirak-agent-plugins-dir "~/.config/agents/plugins"
+  "Directory containing plugins shared by coding agents."
+  :type 'directory
+  :group 'akirak)
+
+(defun akirak-agent-plugin-dirs ()
+  "Return the plugin directories in `akirak-agent-plugins-dir'."
+  (let ((dir (expand-file-name akirak-agent-plugins-dir))
+        result)
+    (when (file-directory-p dir)
+      (dolist (file (directory-files dir t directory-files-no-dot-files-regexp))
+        (when (file-directory-p file)
+          (push file result))))
+    (nreverse result)))
+
+(defclass akirak-agent-plugin-dirs-variable (akirak-transient-variable)
+  ((multi-value :initform 'repeat)
+   (prompt :initarg :prompt :initform "Select plugins: "))
+  "Transient infix for selecting multiple agent plugin directories.")
+
+(cl-defmethod transient-infix-read ((obj akirak-agent-plugin-dirs-variable))
+  (let* ((plugindir (expand-file-name akirak-agent-plugins-dir))
+         (dirs (akirak-agent-plugin-dirs))
+         (names (mapcar #'file-name-nondirectory dirs))
+         (initial (when-let* ((value (oref obj value)))
+                    (mapconcat (lambda (dir)
+                                 (file-name-nondirectory
+                                  (directory-file-name dir)))
+                               value ","))))
+    (unless dirs
+      (user-error "No plugins found in %s" plugindir))
+    (mapcar (lambda (name)
+              (expand-file-name name plugindir))
+            (completing-read-multiple (oref obj prompt)
+                                      names nil t initial))))
+
+(cl-defmethod transient-infix-value ((obj akirak-agent-plugin-dirs-variable))
+  (when-let* ((dirs (oref obj value)))
+    (mapcan (lambda (dir)
+              (list "--plugin-dir" dir))
+            dirs)))
+
+(cl-defmethod transient-format-value ((obj akirak-agent-plugin-dirs-variable))
+  (concat
+   (propertize "[" 'face 'transient-inactive-value)
+   (propertize
+    (mapconcat (lambda (dir)
+                 (file-name-nondirectory (directory-file-name dir)))
+               (oref obj value)
+               ",")
+    'face 'transient-value)
+   (propertize "]" 'face 'transient-inactive-value)))
 
 (defun akirak-agent--yaml-unquote (value)
   "Return VALUE with the quotes of a quoted YAML scalar removed."
@@ -212,6 +266,7 @@ Return the created skill directory."
     (when (file-exists-p skill-dir)
       (user-error "Skill directory already exists: %s" skill-dir))
     (make-directory (file-name-concat skill-dir "agents") t)
+    ;; REUSE-IgnoreStart
     (with-temp-file skill-file
       (insert (format (concat "---\n"
                               "name: %s\n"
@@ -239,6 +294,7 @@ Return the created skill directory."
                       (akirak-agent--yaml-quote title)
                       (akirak-agent--yaml-quote short-description)
                       (akirak-agent--yaml-quote default-prompt))))
+    ;; REUSE-IgnoreEnd
     (find-file skill-file)
     (goto-char (point-max))
     (forward-line -1)
