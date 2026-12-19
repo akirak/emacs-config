@@ -1984,7 +1984,7 @@ Resources:
 
 #+begin_src emacs-lisp
   (setup nxml-mode
-    (:file-match "\\.xml\\'"
+    (:file-match "\\.xml\\'" "\\.axaml\\'" "\\.csproj\\'"
                  "\\.svg\\'")
     (:org-src-lang "xml" "svg"))
 #+end_src
