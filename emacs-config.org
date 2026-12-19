@@ -7269,6 +7269,10 @@ Simple notes with an efficient file-naming scheme
         ;; (plist-put plist :identifier-key-regexp "^#\\+denote_identifier\\s-*:")
         (plist-put plist :title-key-regexp "^\\* "))
 
+      ;; I never use the denote link type, so disable prompting
+      (delete (assoc "denote" org-link-parameters)
+              org-link-parameters)
+
       (advice-add 'denote-retrieve-front-matter-title-value
                   :around
                   (defun akirak/ad-around-denote-title-value (orig file type)
