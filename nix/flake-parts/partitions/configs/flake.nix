@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: MIT
-# Assisted-by: pi:claude-opus-5-5
 {
   inputs = {
     flake-pins.url = "github:akirak/flake-pins";
