@@ -19,6 +19,7 @@ let
       zen-browser = inputs.zen-browser.packages.${system}.default;
       tix = inputs.tix.packages.${system}.default;
       iets = inputs.iets.packages.${system}.default;
+      repotics = inputs.repotics.packages.${system}.default;
       playwright-cli = inputs.playwright-cli.packages.${system}.default;
 
       inherit (inputs.nix-sterling.packages.${system})

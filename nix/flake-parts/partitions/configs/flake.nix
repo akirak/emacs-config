@@ -33,6 +33,8 @@
 
     iets.url = "github:numtide/iets";
 
+    repotics.url = "github:akirak/repotics";
+
     # dux-shell
     dank-niri-windows = {
       url = "github:rochacbruno/DankNiriWindows";
