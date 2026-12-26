@@ -32,3 +32,8 @@ jobs:
         run: |
           system="$(nix eval --impure --raw --expr builtins.currentSystem)"
           nix build ".#checks.$system.homeConfiguration" -L
+
+      - name: Build the basic Emacs configuration
+        run: |
+          system="$(nix eval --impure --raw --expr builtins.currentSystem)"
+          nix build ".#packages.$system.emacs-pgtk-on-tmpdir" -L
