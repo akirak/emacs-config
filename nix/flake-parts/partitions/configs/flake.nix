@@ -32,6 +32,7 @@
     };
 
     iets.url = "github:numtide/iets";
+    ael.url = "github:akirak/ael-nix-flake";
 
     repotics.url = "github:akirak/repotics";
 

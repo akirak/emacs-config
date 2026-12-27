@@ -28,6 +28,11 @@ let
         sterling-forge
         ;
 
+      inherit (inputs.ael.packages.${system})
+        ael
+        ael-skills
+        ;
+
       dux-plugins = {
         niri-windows = inputs.dank-niri-windows;
       };
