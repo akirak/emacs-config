@@ -36,9 +36,10 @@
       (let ((wait-start (float-time)))
         ;; There can be processes that don't terminate immediately, so wait for
         ;; all related processes to exit.
-        (while-let ((proc (seq-some `(lambda (proc)
-                                       (string-prefix-p ,dir (akirak-process--dir proc)))
-                                    (process-list))))
+        (dolist (proc (seq-filter `(lambda (proc)
+                                     (string-prefix-p
+                                      ,dir (akirak-process--dir proc)))
+                                  (process-list)))
           (when (> (- (float-time) wait-start)
                    3)
             (user-error "Process %s didn't exit within 3 seconds"
