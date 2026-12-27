@@ -31,6 +31,7 @@
 
 (require 'akirak-transient)
 (require 'cl-lib)
+(require 'json)
 (require 'subr-x)
 (require 'vc-git)
 
@@ -60,6 +61,17 @@
           (push file result))))
     (nreverse result)))
 
+(defun akirak-agent--plugin-description (plugin-dir)
+  "Return the description of the plugin in PLUGIN-DIR."
+  (let ((manifest (expand-file-name ".claude-plugin/plugin.json" plugin-dir)))
+    (when (file-readable-p manifest)
+      (ignore-errors
+        (with-temp-buffer
+          (insert-file-contents manifest)
+          (let ((description (alist-get 'description
+                                        (json-parse-buffer :object-type 'alist))))
+            (and (stringp description) description)))))))
+
 (defclass akirak-agent-plugin-dirs-variable (akirak-transient-variable)
   ((multi-value :initform 'repeat)
    (prompt :initarg :prompt :initform "Select plugins: "))
@@ -69,6 +81,10 @@
   (let* ((plugindir (expand-file-name akirak-agent-plugins-dir))
          (dirs (akirak-agent-plugin-dirs))
          (names (mapcar #'file-name-nondirectory dirs))
+         (descriptions (mapcar (lambda (dir)
+                                 (cons (file-name-nondirectory dir)
+                                       (akirak-agent--plugin-description dir)))
+                               dirs))
          (initial (when-let* ((value (oref obj value)))
                     (mapconcat (lambda (dir)
                                  (file-name-nondirectory
@@ -76,10 +92,20 @@
                                value ","))))
     (unless dirs
       (user-error "No plugins found in %s" plugindir))
-    (mapcar (lambda (name)
-              (expand-file-name name plugindir))
-            (completing-read-multiple (oref obj prompt)
-                                      names nil t initial))))
+    (cl-labels
+        ((annotator (candidate)
+           (when-let* ((description (cdr (assoc candidate descriptions))))
+             (concat " " description)))
+         (completion (string pred action)
+           (if (eq action 'metadata)
+               (cons 'metadata
+                     (list (cons 'category 'agent-plugin)
+                           (cons 'annotation-function #'annotator)))
+             (complete-with-action action names string pred))))
+      (mapcar (lambda (name)
+                (expand-file-name name plugindir))
+              (completing-read-multiple (oref obj prompt)
+                                        #'completion nil t initial)))))
 
 (cl-defmethod transient-infix-value ((obj akirak-agent-plugin-dirs-variable))
   (when-let* ((dirs (oref obj value)))
