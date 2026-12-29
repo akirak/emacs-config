@@ -101,6 +101,8 @@ delib.module {
           "*.local"
           "*.local.*"
           ".codex"
+          ".env"
+          ".envrc"
         ];
 
         includes = lib.pipe (cfg.identities // cfg.otherIdentities) [
