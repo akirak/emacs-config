@@ -142,7 +142,7 @@ Each function is run without an argument in the new working tree."
            (call-process "direnv" nil (list t nil) nil
                          "status")
            (goto-char (point-min))
-           (search-forward "Found RC allowed true" nil t))
+           (search-forward "Found RC allowed 0" nil t))
          t)))
 
 ;;;###autoload
