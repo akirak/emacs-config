@@ -139,10 +139,11 @@ Each function is run without an argument in the new working tree."
   (magit-with-toplevel
     (and (file-exists-p ".envrc")
          (with-temp-buffer
-           (call-process "direnv" nil (list t nil) nil
-                         "status")
-           (goto-char (point-min))
-           (search-forward "Found RC allowed 0" nil t))
+           (when (ignore-errors
+                   (zerop (call-process "direnv" nil (list t nil) nil
+                                        "status")))
+             (goto-char (point-min))
+             (search-forward "Found RC allowed 0" nil t)))
          t)))
 
 ;;;###autoload
