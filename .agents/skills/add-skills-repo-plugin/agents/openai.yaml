@@ -1,0 +1,9 @@
+# Copyright (C) 2026 Akira Komamura
+# SPDX-License-Identifier: MIT
+interface:
+  display_name: "Add Skills Repository as Agent Plugin"
+  short_description: "Register a skills repo as an emacs-config agent plugin"
+  default_prompt: "Use $add-skills-repo-plugin to add this skills repository as an agent plugin in emacs-config."
+
+policy:
+  allow_implicit_invocation: true
