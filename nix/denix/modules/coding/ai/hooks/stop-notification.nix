@@ -6,84 +6,28 @@
   ...
 }:
 let
-  script = pkgs.writeText "stop-notification.ts" ''
-    type StopPayload = {
-      cwd: string
-      hook_event_name: "Stop"
-      last_assistant_message: string | null
-    }
+  notifyDesktop = lib.getExe pkgs.notify-desktop;
 
-    const payload: StopPayload = await new Response(Deno.stdin.readable).json()
-    const message = [
-      `From an agent running in: ''${payload.cwd}`,
-      "",
-      payload.last_assistant_message ?? "(no assistant message)",
-    ].join("\n")
+  renderScript =
+    name: path:
+    pkgs.writeText name (
+      lib.replaceStrings [ "@notifyDesktop@" ] [ (builtins.toJSON notifyDesktop) ] (
+        builtins.readFile path
+      )
+    );
 
-    const command = new Deno.Command(${builtins.toJSON (lib.getExe pkgs.notify-desktop)}, {
-      args: ["Stopped the codex session", message],
-    })
-    const status = await command.spawn().status
-    Deno.exit(status.code)
-  '';
+  script = renderScript "stop-notification.ts" ./codex/stop-notification.ts;
 
   stopNotification = pkgs.writeShellApplication {
     name = "stop-notification";
     text = ''
       exec ${lib.getExe pkgs.deno} run \
-        --allow-run=${lib.getExe pkgs.notify-desktop} \
+        --allow-run=${notifyDesktop} \
         ${script}
     '';
   };
 
-  ompExtension = pkgs.writeText "omp-stop-notification.ts" ''
-    const notifyDesktop = ${builtins.toJSON (lib.getExe pkgs.notify-desktop)}
-
-    type MessageBlock = {
-      type?: string
-      text?: string
-    }
-
-    type AssistantMessage = {
-      content?: string | MessageBlock[]
-    }
-
-    type SessionStopEvent = {
-      last_assistant_message?: AssistantMessage
-    }
-
-    type ExtensionAPI = {
-      on(
-        event: "session_stop",
-        handler: (event: SessionStopEvent, ctx: { cwd: string }) => Promise<void>,
-      ): void
-      exec(command: string, args: string[], options?: { timeout?: number }): Promise<{ code: number }>
-    }
-
-    function extractText(message: AssistantMessage | undefined): string {
-      if (!message) return "(no assistant message)"
-      if (typeof message.content === "string") return message.content
-      if (!Array.isArray(message.content)) return "(no assistant message)"
-      const text = message.content
-        .filter((block) => block.type === "text" && typeof block.text === "string")
-        .map((block) => block.text)
-        .join("\n")
-      return text || "(no assistant message)"
-    }
-
-    export default function (pi: ExtensionAPI) {
-      pi.on("session_stop", async (event, ctx) => {
-        const message = [
-          "From an agent running in: " + ctx.cwd,
-          "",
-          extractText(event.last_assistant_message),
-        ].join("\n")
-        await pi.exec(notifyDesktop, ["Stopped the oh-my-pi session", message], {
-          timeout: 10000,
-        })
-      })
-    }
-  '';
+  ompExtension = renderScript "omp-stop-notification.ts" ./oh-my-pi/stop-notification.ts;
 in
 delib.module {
   name = "agent-hooks.stop-notification";
