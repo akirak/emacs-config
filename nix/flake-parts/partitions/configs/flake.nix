@@ -51,6 +51,10 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
+    security-audit-skill = {
+      url = "github:cloudflare/security-audit-skill";
+      flake = false;
+    };
 
     # Don't override the nixpkgs input so I can utilize the binary cache.
     zen-browser.url = "github:0xc000022070/zen-browser-flake";

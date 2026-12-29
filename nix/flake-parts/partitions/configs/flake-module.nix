@@ -40,6 +40,7 @@ let
       agent-plugins = {
         mattpocock-skills = inputs.mattpocock-skills.outPath;
         pstack-claude = inputs.pstack-claude.outPath;
+        security-audit-skill = inputs.security-audit-skill.outPath;
       };
 
       # Don't override the packages if the packages are provided from the parent scope
