@@ -1,7 +1,6 @@
 {
   delib,
   pkgs,
-  lib,
   host,
   ...
 }:
@@ -18,8 +17,6 @@ delib.module {
 
   home.ifEnabled =
     { cfg, ... }:
-    let
-    in
     {
       home.packages = [
         cfg.package

@@ -1,4 +1,9 @@
-{ delib, pkgs, host, ... }:
+{
+  delib,
+  pkgs,
+  host,
+  ...
+}:
 delib.module {
   name = "dux-shell";
 

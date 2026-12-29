@@ -1,8 +1,6 @@
 {
   delib,
   pkgs,
-  lib,
-  host,
   ...
 }:
 delib.module {

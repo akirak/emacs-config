@@ -45,8 +45,7 @@ delib.module {
           inherit (extension) source;
         }
       ) cfg.extensions)
-      //
-      (lib.mapAttrs' (
+      // (lib.mapAttrs' (
         name: extension:
         lib.nameValuePair ".pi/agent/skills/${name}" {
           inherit (extension) source;

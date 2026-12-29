@@ -1,12 +1,19 @@
-{ delib, host, pkgs, ... }:
+{
+  delib,
+  host,
+  pkgs,
+  ...
+}:
 delib.module {
   name = "nix-fast-build";
 
-  options = with delib; moduleOptions {
-    enable = boolOption host.codingFeatured;
-  };
+  options =
+    with delib;
+    moduleOptions {
+      enable = boolOption host.codingFeatured;
+    };
 
-  home.ifEnabled = { cfg, ... }: {
+  home.ifEnabled = { ... }: {
     home.packages = [
       pkgs.nix-fast-build
     ];
