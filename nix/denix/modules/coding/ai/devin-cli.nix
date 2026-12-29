@@ -2,7 +2,6 @@
   delib,
   lib,
   pkgs,
-  host,
   ...
 }:
 delib.module {

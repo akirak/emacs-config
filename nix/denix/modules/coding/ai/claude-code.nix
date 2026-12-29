@@ -1,7 +1,6 @@
 {
   delib,
   pkgs,
-  host,
   lib,
   ...
 }:
@@ -11,7 +10,7 @@ delib.module {
   options =
     with delib;
     moduleOptions {
-      enable = boolOption host.codingFeatured;
+      enable = boolOption false;
 
       acp = {
         enable = boolOption false;

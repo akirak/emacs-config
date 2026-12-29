@@ -1,8 +1,6 @@
 {
   delib,
   pkgs,
-  lib,
-  host,
   ...
 }:
 delib.module {
@@ -11,7 +9,7 @@ delib.module {
   options =
     with delib;
     moduleOptions {
-      enable = boolOption (host.isDesktop && host.codingFeatured);
+      enable = boolOption false;
 
       package = packageOption pkgs.orca-ade;
     };

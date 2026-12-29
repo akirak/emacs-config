@@ -19,12 +19,18 @@ let
       zen-browser = inputs.zen-browser.packages.${system}.default;
       tix = inputs.tix.packages.${system}.default;
       iets = inputs.iets.packages.${system}.default;
+      repotics = inputs.repotics.packages.${system}.default;
       playwright-cli = inputs.playwright-cli.packages.${system}.default;
 
       inherit (inputs.nix-sterling.packages.${system})
         forge
         sterling-alloy
         sterling-forge
+        ;
+
+      inherit (inputs.ael.packages.${system})
+        ael
+        ael-skills
         ;
 
       dux-plugins = {
@@ -34,6 +40,9 @@ let
       agent-plugins = {
         mattpocock-skills = inputs.mattpocock-skills.outPath;
         pstack-claude = inputs.pstack-claude.outPath;
+        security-audit-skill = inputs.security-audit-skill.outPath;
+        unslop = inputs.unslop.outPath;
+        visual-explainer = inputs.visual-explainer.outPath;
       };
 
       # Don't override the packages if the packages are provided from the parent scope

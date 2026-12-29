@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: MIT
-# Assisted-by: pi:claude-opus-5-5
 {
   inputs = {
     flake-pins.url = "github:akirak/flake-pins";
@@ -33,6 +32,9 @@
     };
 
     iets.url = "github:numtide/iets";
+    ael.url = "github:akirak/ael-nix-flake";
+
+    repotics.url = "github:akirak/repotics";
 
     # dux-shell
     dank-niri-windows = {
@@ -47,6 +49,18 @@
     };
     mattpocock-skills = {
       url = "github:mattpocock/skills";
+      flake = false;
+    };
+    security-audit-skill = {
+      url = "github:cloudflare/security-audit-skill";
+      flake = false;
+    };
+    unslop = {
+      url = "github:heydamir/unslop";
+      flake = false;
+    };
+    visual-explainer = {
+      url = "github:nicobailon/visual-explainer";
       flake = false;
     };
 

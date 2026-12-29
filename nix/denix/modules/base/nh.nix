@@ -152,7 +152,7 @@ delib.module {
       ];
     };
 
-  nixos.ifEnabled = {cfg, ...}: {
+  nixos.ifEnabled = { cfg, ... }: {
     programs.nh = {
       enable = true;
       clean = {

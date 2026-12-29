@@ -6,35 +6,28 @@
   ...
 }:
 let
-  script = pkgs.writeText "stop-notification.ts" ''
-    type StopPayload = {
-      cwd: string
-      hook_event_name: "Stop"
-      last_assistant_message: string | null
-    }
+  notifyDesktop = lib.getExe pkgs.notify-desktop;
 
-    const payload: StopPayload = await new Response(Deno.stdin.readable).json()
-    const message = [
-      `From an agent running in: ''${payload.cwd}`,
-      "",
-      payload.last_assistant_message ?? "(no assistant message)",
-    ].join("\n")
+  renderScript =
+    name: path:
+    pkgs.writeText name (
+      lib.replaceStrings [ "@notifyDesktop@" ] [ (builtins.toJSON notifyDesktop) ] (
+        builtins.readFile path
+      )
+    );
 
-    const command = new Deno.Command(${builtins.toJSON (lib.getExe pkgs.notify-desktop)}, {
-      args: ["Stopped the codex session", message],
-    })
-    const status = await command.spawn().status
-    Deno.exit(status.code)
-  '';
+  script = renderScript "stop-notification.ts" ./codex/stop-notification.ts;
 
   stopNotification = pkgs.writeShellApplication {
     name = "stop-notification";
     text = ''
       exec ${lib.getExe pkgs.deno} run \
-        --allow-run=${lib.getExe pkgs.notify-desktop} \
+        --allow-run=${notifyDesktop} \
         ${script}
     '';
   };
+
+  ompExtension = renderScript "omp-stop-notification.ts" ./oh-my-pi/stop-notification.ts;
 in
 delib.module {
   name = "agent-hooks.stop-notification";
@@ -58,5 +51,7 @@ delib.module {
         ];
       }
     ];
+
+    oh-my-pi.extensions."stop-notification.ts".source = ompExtension;
   };
 }

@@ -21,7 +21,7 @@ builtins.intersectAttrs esuper {
     '';
   });
 
-  diff-hl = esuper.diff-hl.overrideAttrs (old: {
+  diff-hl = esuper.diff-hl.overrideAttrs (_old: {
     patches = [
       ./patches/diff-hl/remove-bindings.patch
     ];

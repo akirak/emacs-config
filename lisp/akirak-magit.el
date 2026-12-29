@@ -108,8 +108,9 @@ Each function is run without an argument in the new working tree."
       (when (and direnv-allowed
                  (fboundp 'envrc-allow))
         (unless (file-exists-p ".envrc")
-          (copy-file (file-name-concat current ".envrc")
-                     ".envrc"))
+          (when (yes-or-no-p "Copy .envrc?")
+            (copy-file (file-name-concat current ".envrc")
+                       ".envrc")))
         (envrc-allow))
       (run-hooks 'akirak-magit-worktree-hook))
     ;; Return the path for non-interactive use
@@ -139,10 +140,11 @@ Each function is run without an argument in the new working tree."
   (magit-with-toplevel
     (and (file-exists-p ".envrc")
          (with-temp-buffer
-           (call-process "direnv" nil (list t nil) nil
-                         "status")
-           (goto-char (point-min))
-           (search-forward "Found RC allowed true" nil t))
+           (when (ignore-errors
+                   (zerop (call-process "direnv" nil (list t nil) nil
+                                        "status")))
+             (goto-char (point-min))
+             (search-forward "Found RC allowed 0" nil t)))
          t)))
 
 ;;;###autoload

@@ -270,7 +270,7 @@
     };
   };
 
-  separedit = _: super: {
+  separedit = _: _super: {
     origin = {
       type = "github";
       owner = "akirak";
@@ -279,7 +279,7 @@
     };
   };
 
-  edit-indirect = _: super: {
+  edit-indirect = _: _super: {
     origin = {
       type = "github";
       owner = "akirak";
