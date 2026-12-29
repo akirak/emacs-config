@@ -1109,6 +1109,7 @@
         "repotics": "repotics",
         "security-audit-skill": "security-audit-skill",
         "tix": "tix",
+        "unslop": "unslop",
         "xremap": "xremap",
         "zen-browser": "zen-browser"
       }
@@ -1352,6 +1353,22 @@
         "owner": "microsoft",
         "repo": "TypeScript",
         "rev": "b7dbe4cb744bcc727f304952257b598c750c3970",
+        "type": "github"
+      }
+    },
+    "unslop": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798304976,
+        "narHash": "sha256-QXzzfgelQU/rDVDEPJfwhVTEQwwLCs/Bdc04Tjfe3Sk=",
+        "owner": "heydamir",
+        "repo": "unslop",
+        "rev": "86c7e48a902b3ebab404a79489efdf16ae068773",
+        "type": "github"
+      },
+      "original": {
+        "owner": "heydamir",
+        "repo": "unslop",
         "type": "github"
       }
     },
