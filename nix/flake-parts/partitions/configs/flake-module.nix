@@ -42,6 +42,7 @@ let
         pstack-claude = inputs.pstack-claude.outPath;
         security-audit-skill = inputs.security-audit-skill.outPath;
         unslop = inputs.unslop.outPath;
+        visual-explainer = inputs.visual-explainer.outPath;
       };
 
       # Don't override the packages if the packages are provided from the parent scope

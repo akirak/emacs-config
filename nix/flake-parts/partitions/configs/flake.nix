@@ -59,6 +59,10 @@
       url = "github:heydamir/unslop";
       flake = false;
     };
+    visual-explainer = {
+      url = "github:nicobailon/visual-explainer";
+      flake = false;
+    };
 
     # Don't override the nixpkgs input so I can utilize the binary cache.
     zen-browser.url = "github:0xc000022070/zen-browser-flake";
