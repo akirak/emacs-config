@@ -137,6 +137,13 @@
   "Extra arguments passed to omp before the arguments set by the transient."
   :type '(repeat string))
 
+(defcustom akirak-omp-environment
+  ;; Suppress flickering.
+  '("PI_MAX_FPS=10"
+    "PI_MOTION=none")
+  "The `process-environment' value for omp."
+  :type '(repeat string))
+
 (defvar akirak-omp-directory nil
   "Directory in which the next omp session is started.")
 
@@ -467,7 +474,8 @@ ARGS are appended to the command line."
     (user-error "Select a model for the provider %s" akirak-omp-provider))
   (let ((root akirak-omp-directory))
     (akirak-shell-eat-new :dir root
-                          :command (akirak-omp--command args))))
+                          :command (akirak-omp--command args)
+                          :environment akirak-omp-environment)))
 
 (defun akirak-omp--model-selector ()
   "Return the \"PROVIDER/MODEL\" model selector for the current settings."
