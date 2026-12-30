@@ -108,9 +108,13 @@ Each function is run without an argument in the new working tree."
       (when (and direnv-allowed
                  (fboundp 'envrc-allow))
         (unless (file-exists-p ".envrc")
-          (when (yes-or-no-p "Copy .envrc?")
-            (copy-file (file-name-concat current ".envrc")
-                       ".envrc")))
+          (let ((source (file-name-concat current ".envrc")))
+            (when (yes-or-no-p
+                   (concat "Copy .envrc with the following content?\n"
+                           (with-temp-buffer
+                             (insert-file-contents source)
+                             (buffer-string))))
+              (copy-file source ".envrc"))))
         (envrc-allow))
       (run-hooks 'akirak-magit-worktree-hook))
     ;; Return the path for non-interactive use
