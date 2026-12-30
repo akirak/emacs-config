@@ -306,7 +306,10 @@ the original minor mode."
       (with-current-buffer buffer
         (eat-mode)
         (setq-local eat-kill-buffer-on-exit nil)
-        (let ((process-environment (or environment process-environment)))
+        (let ((process-environment (if environment
+                                       (append environment
+                                               process-environment)
+                                     process-environment)))
           (apply #'eat-exec buffer name
                  (pcase command
                    (`(,cmd . ,args)
