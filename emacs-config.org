@@ -10666,6 +10666,9 @@ Rime input method
 :PROPERTIES:
 :CREATED_TIME: [2027-01-02 Sat 17:16]
 :END:
+#+begin_quote
+Emacs frontend for the Riqi kana-kanji conversion server
+#+end_quote
 
 #+begin_src emacs-lisp
 (setup (:package riqi))
@@ -12277,7 +12280,7 @@ If you have [[https://github.com/alphapapa/org-ql/][org-ql]] installed, you can 
 #+end_src
 
 #+RESULTS: tag-statistics
-| [[org-ql-search:tags:packages][packages]]            | 217 |
+| [[org-ql-search:tags:packages][packages]]            | 218 |
 | [[org-ql-search:tags:visual][visual]]              |  14 |
 | [[org-ql-search:tags:@extra][@extra]]              |  11 |
 | [[org-ql-search:tags:formatting][formatting]]          |  10 |
