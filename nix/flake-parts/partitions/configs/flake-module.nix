@@ -15,6 +15,10 @@ let
       llm-agents-packages = inputs.llm-agents.packages.${prev.stdenv.system};
     in
     {
+      inherit (inputs.flake-pins.packages.${system})
+        spock-lang
+        ;
+
       nix-index = inputs.nix-index-database.packages.${system}.nix-index-with-db;
       zen-browser = inputs.zen-browser.packages.${system}.default;
       tix = inputs.tix.packages.${system}.default;
