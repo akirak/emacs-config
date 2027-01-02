@@ -26,6 +26,8 @@
       inputs.nixpkgs.follows = "flake-pins/unstable";
     };
 
+    riqi.url = "github:akirak/riqi";
+
     nix-sterling = {
       url = "github:akirak/nix-sterling";
       inputs.nixpkgs.follows = "flake-pins/unstable";

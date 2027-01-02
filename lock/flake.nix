@@ -49,12 +49,6 @@
       repo = "avy";
       type = "github";
     };
-    avy-riben = {
-      flake = false;
-      owner = "akirak";
-      repo = "emacs-dumb-japanese";
-      type = "github";
-    };
     beancount = {
       flake = false;
       owner = "beancount";
@@ -1154,16 +1148,16 @@
       repo = "rfc-mode";
       type = "github";
     };
-    riben = {
-      flake = false;
-      owner = "akirak";
-      repo = "emacs-dumb-japanese";
-      type = "github";
-    };
     rime = {
       flake = false;
       owner = "DogLooksGood";
       repo = "emacs-rime";
+      type = "github";
+    };
+    riqi = {
+      flake = false;
+      owner = "akirak";
+      repo = "riqi";
       type = "github";
     };
     "s" = {

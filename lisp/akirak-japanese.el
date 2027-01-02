@@ -41,7 +41,7 @@ This command is deprecated. Use `akirak-scratch-japanese'
 instead."
   (interactive)
   (let ((query (minibuffer-with-setup-hook
-                   #'riben-mode
+                   #'riqi-mode
                  (completing-read "Search: "
                                   #'akirak-japanese--search-completions
                                   nil nil

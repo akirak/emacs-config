@@ -32,6 +32,8 @@ delib.module {
   myconfig.ifEnabled =
     { cfg, ... }:
     {
+      ael.enable = true;
+
       agent-plugins.sources.ael = {
         path = cfg.src;
         default = false;

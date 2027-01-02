@@ -128,22 +128,6 @@
         "type": "github"
       }
     },
-    "avy-riben": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1754209060,
-        "narHash": "sha256-Jc9IIwy9s6VoqhzhPA7hBuHS0GVtDTypZqhW5f3PxzA=",
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "rev": "99b530f96cc770ec6c7ee6bf9d0a667e6ac6449d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "type": "github"
-      }
-    },
     "beancount": {
       "flake": false,
       "locked": {
@@ -452,11 +436,11 @@
     "corfu": {
       "flake": false,
       "locked": {
-        "lastModified": 1793549679,
-        "narHash": "sha256-JXn4fD3hX8n2/ICs3JkqiZTyvGBjVA87vNZN4APLKyc=",
+        "lastModified": 1796141733,
+        "narHash": "sha256-ZYUDI9IBVKr3WOWl0fkWhJMnDPYZ5A+B94rvAd9NogU=",
         "owner": "minad",
         "repo": "corfu",
-        "rev": "15fed49c97bf6b2436641714ae15bbd2f3e37b77",
+        "rev": "af957ae36f7cc9726aa7fe51d37e5d4643e8854a",
         "type": "github"
       },
       "original": {
@@ -981,11 +965,11 @@
     "envrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1793640964,
-        "narHash": "sha256-nd1cEkPDYFwSmiLIEFCv+3ataSiX9yaFpUXrRwYnsnE=",
+        "lastModified": 1797610520,
+        "narHash": "sha256-/ScAcQ67jbFiW9J1uRJec16HOTjX7yqMm5kn6r2DxAw=",
         "owner": "purcell",
         "repo": "envrc",
-        "rev": "be2df83609057740a19722c693eaf61a2df8d97a",
+        "rev": "f8c6a4302ce1f55073fdb183d503ba6de01d91bc",
         "type": "github"
       },
       "original": {
@@ -1557,11 +1541,11 @@
     "jinx": {
       "flake": false,
       "locked": {
-        "lastModified": 1790413921,
-        "narHash": "sha256-yBSF/yLxmiaVKqXP+xrvniJopPM4R8edbg1GD6p6B+s=",
+        "lastModified": 1796667747,
+        "narHash": "sha256-YiZJXpGm4UwEONOzLKG6laxhYOALsAY71fDzdFkn0eo=",
         "owner": "minad",
         "repo": "jinx",
-        "rev": "bccb08062a3372629015bcd2c197490b7d005f37",
+        "rev": "8ec6f474c9917dab435a06cf29429742556318be",
         "type": "github"
       },
       "original": {
@@ -1830,11 +1814,11 @@
     "marginalia": {
       "flake": false,
       "locked": {
-        "lastModified": 1791645859,
-        "narHash": "sha256-SLAAHWsXjUOJsdYVHJi9ZB7yrNkvAjIfibBWQu+WbjA=",
+        "lastModified": 1797954159,
+        "narHash": "sha256-2LclcHSRLE75jz4PMinEudUKyXz5J5q+iF66MYuzpgM=",
         "owner": "minad",
         "repo": "marginalia",
-        "rev": "381af583d2530796b9955ff2fe0cba3ad3119943",
+        "rev": "f0dfc9e64b100bec3e7a2e08c8d4c7a067a3dd9b",
         "type": "github"
       },
       "original": {
@@ -2314,11 +2298,11 @@
     "org": {
       "flake": false,
       "locked": {
-        "lastModified": 1794678127,
-        "narHash": "sha256-F/AymaBmBQiR6v3hcbCZvB71GZGX+P3Dq615e1MgEkQ=",
+        "lastModified": 1795953632,
+        "narHash": "sha256-/On+Qpt6oiDZ5YAu6JpmfyRHw6mbvR0n9WmcCXtv9bY=",
         "owner": "elpa-mirrors",
         "repo": "org-mode",
-        "rev": "e24d7f830679bdedc4f00757753f02ae6aca87be",
+        "rev": "a52b14b349fc71bb9fe897c53ad68350c21bae01",
         "type": "github"
       },
       "original": {
@@ -2737,11 +2721,11 @@
     "package-lint": {
       "flake": false,
       "locked": {
-        "lastModified": 1788470377,
-        "narHash": "sha256-MKWXLoGChMWqzLUNECSrB5vCWVp0HUcKylbbXnNA/c4=",
+        "lastModified": 1798556330,
+        "narHash": "sha256-rhrfRwcTocBZecAgYKn1SXHeGJl15ms0+cOEVTx3wok=",
         "owner": "purcell",
         "repo": "package-lint",
-        "rev": "1865be780a16098f972fef50a52b21ca6ee04df9",
+        "rev": "8fa9748b0bf9eb6fef3c5350efd045ca2e579ec1",
         "type": "github"
       },
       "original": {
@@ -2994,11 +2978,11 @@
     "reformatter": {
       "flake": false,
       "locked": {
-        "lastModified": 1781870287,
-        "narHash": "sha256-UyjV9ODjPQ2IewC6OHfrANHU+FNvGhbZESUUmUfeSco=",
+        "lastModified": 1796578250,
+        "narHash": "sha256-vhLF2EgaYNf65kNhCgF310BxBc/j/XzpafabScnVDy0=",
         "owner": "purcell",
         "repo": "emacs-reformatter",
-        "rev": "2bd8818f3f2119a3876e574a437495214c87bc81",
+        "rev": "284a5e6df7d700082f96eac83a6cab9c2677dfa3",
         "type": "github"
       },
       "original": {
@@ -3071,22 +3055,6 @@
         "type": "github"
       }
     },
-    "riben": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1754209060,
-        "narHash": "sha256-Jc9IIwy9s6VoqhzhPA7hBuHS0GVtDTypZqhW5f3PxzA=",
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "rev": "99b530f96cc770ec6c7ee6bf9d0a667e6ac6449d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "type": "github"
-      }
-    },
     "rime": {
       "flake": false,
       "locked": {
@@ -3103,6 +3071,22 @@
         "type": "github"
       }
     },
+    "riqi": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798897323,
+        "narHash": "sha256-EyLDwzdFZ2xVFxKmdQYUvidJUi4dNURaEyTCAt6PkI0=",
+        "owner": "akirak",
+        "repo": "riqi",
+        "rev": "c9fe9a37fec0841db273b168d685e9fb13da0703",
+        "type": "github"
+      },
+      "original": {
+        "owner": "akirak",
+        "repo": "riqi",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "aggressive-indent": "aggressive-indent",
@@ -3113,7 +3097,6 @@
         "auto-minor-mode": "auto-minor-mode",
         "auto-yasnippet": "auto-yasnippet",
         "avy": "avy",
-        "avy-riben": "avy-riben",
         "beancount": "beancount",
         "benchmark-init": "benchmark-init",
         "blamer": "blamer",
@@ -3296,8 +3279,8 @@
         "request": "request",
         "restclient": "restclient",
         "rfc-mode": "rfc-mode",
-        "riben": "riben",
         "rime": "rime",
+        "riqi": "riqi",
         "s": "s",
         "separedit": "separedit",
         "setup": "setup",
@@ -3775,11 +3758,11 @@
     "vertico": {
       "flake": false,
       "locked": {
-        "lastModified": 1791706977,
-        "narHash": "sha256-3m/Jc/mM8b8+3dsILzAiBm/eGqRqLUFQDfU4MEEm1a0=",
+        "lastModified": 1796141578,
+        "narHash": "sha256-TeXcOikoNXPD3ksVydLABLhBnXQj3cdRG6pzztQMmXo=",
         "owner": "minad",
         "repo": "vertico",
-        "rev": "c60d80215d19b4b36c0ba49599b6815ed35f2ac1",
+        "rev": "9ab32eb91b55a07ab5c72d53578f3970a265fe95",
         "type": "github"
       },
       "original": {

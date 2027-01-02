@@ -137,6 +137,13 @@
   "Extra arguments passed to omp before the arguments set by the transient."
   :type '(repeat string))
 
+(defcustom akirak-omp-environment
+  ;; Suppress flickering.
+  '("PI_MAX_FPS=10"
+    "PI_MOTION=none")
+  "The `process-environment' value for omp."
+  :type '(repeat string))
+
 (defvar akirak-omp-directory nil
   "Directory in which the next omp session is started.")
 
@@ -430,6 +437,44 @@ the models of every models.dev provider."
   :variable 'akirak-omp-no-tools
   :description "No tools")
 
+(defcustom akirak-omp-mcp-config-file "~/.omp/agent/mcp.json"
+  "Path to the mcp.json file that defines omp MCP servers."
+  :type 'file)
+
+(defvar akirak-omp-only-mcp nil)
+
+(defun akirak-omp-mcp-server-list ()
+  "Return the names of MCP servers configured for omp."
+  (let ((file (expand-file-name akirak-omp-mcp-config-file)))
+    (when (file-readable-p file)
+      (with-temp-buffer
+        (insert-file-contents file)
+        (let ((config (json-parse-buffer :object-type 'alist)))
+          (mapcar (lambda (entry)
+                    (format "%s" (car entry)))
+                  (alist-get 'mcpServers config)))))))
+
+(defun akirak-omp--read-only-mcp (prompt initial _history)
+  "Read a comma-separated list of MCP server names.
+
+PROMPT is passed to `completing-read-multiple'.  INITIAL is the current
+comma-separated value.  The candidates are read from
+`akirak-omp-mcp-config-file'."
+  (mapconcat #'identity
+             (completing-read-multiple prompt
+                                       (akirak-omp-mcp-server-list)
+                                       nil nil
+                                       initial)
+             ","))
+
+(transient-define-infix akirak-omp-set-only-mcp ()
+  :class 'akirak-transient-choice-variable
+  :variable 'akirak-omp-only-mcp
+  :description "Only MCP"
+  :prompt "MCP servers: "
+  :choices #'akirak-omp-mcp-server-list
+  :reader #'akirak-omp--read-only-mcp)
+
 (defvar akirak-omp-plugins nil)
 
 (transient-define-infix akirak-omp-set-plugins ()
@@ -447,6 +492,7 @@ the models of every models.dev provider."
    ("-s" akirak-omp-set-models-scope)
    ("-T" akirak-omp-set-tools)
    ("-n" akirak-omp-toggle-no-tools)
+   ("-M" akirak-omp-set-only-mcp)
    ("-P" akirak-omp-set-plugins)
    ("-c" "Continue" "--continue")
    ("-r" "Resume" "--resume")
@@ -467,7 +513,8 @@ ARGS are appended to the command line."
     (user-error "Select a model for the provider %s" akirak-omp-provider))
   (let ((root akirak-omp-directory))
     (akirak-shell-eat-new :dir root
-                          :command (akirak-omp--command args))))
+                          :command (akirak-omp--command args)
+                          :environment akirak-omp-environment)))
 
 (defun akirak-omp--model-selector ()
   "Return the \"PROVIDER/MODEL\" model selector for the current settings."
@@ -494,6 +541,8 @@ ARGS are appended to the command line."
                   (list "--tools" akirak-omp-tools))
                 (when akirak-omp-no-tools
                   (list "--no-tools"))
+                (when akirak-omp-only-mcp
+                  (list (concat "--only-mcp=" akirak-omp-only-mcp)))
                 (transient-args 'akirak-omp-transient)
                 args)))
 

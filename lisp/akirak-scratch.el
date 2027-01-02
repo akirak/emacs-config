@@ -79,7 +79,7 @@
 ;;;###autoload
 (defun akirak-scratch-japanese ()
   (interactive)
-  (akirak-scratch-with-input-method 'japanese-riben
+  (akirak-scratch-with-input-method 'japanese-riqi
                                     :language "Japanese"))
 
 ;;;###autoload

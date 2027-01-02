@@ -10571,46 +10571,6 @@ RFC document browser and viewer
   (setup (:package rfc-mode)
     (:set rfc-mode-directory (locate-user-emacs-file "rfc/")))
 #+end_src
-*** riben                                                 :Japanese:
-#+begin_quote
-A dumb Japanese input method
-[[https://github.com/akirak/emacs-dumb-japanese]]
-#+end_quote
-
-#+begin_src emacs-lisp
-  (setup (:package riben)
-    (:set riben-google-timeout 5)
-    (:keymap "C-j" #'riben-dispatch
-             "C-S-j" #'riben-inc-counter
-             "q" #'riben-mode-disable
-             "@" #'riben-switch-to-english-mode
-             "_" (defun akirak/insert-zero-width-space ()
-                   (interactive)
-                   ;; zero-width space
-                   (insert "​")))
-
-    (set-language-info "Japanese" 'input-method 'japanese-riben)
-
-    ;; Workaround for commands in `org-mode-map' and other maps.
-    (:when-loaded
-      (dolist (char (mapcar #'car riben-decode-punctuation-alist))
-        (keymap-set riben-mode-map (char-to-string char) #'riben-self-insert-command))))
-#+end_src
-**** avy-riben
-#+begin_quote
-Jump to Japanese text using avy
-[[https://github.com/akirak/emacs-dumb-japanese]]
-#+end_quote
-
-#+begin_src emacs-lisp
-  (setup (:package avy-riben))
-#+end_src
-**** riben-english
-#+begin_src emacs-lisp
-  (setup riben-english
-    (:keymap "C-j" #'riben-english-to-japanese
-           "C-S-j" #'riben-english-confirm))
-#+end_src
 *** COMMENT rich-minority                                                   :UI:ARCHIVE:
 :PROPERTIES:
 :CREATED_TIME: [2022-03-21 Mon 23:27]
@@ -10662,6 +10622,31 @@ Rime input method
               rime-popup-style 'horizontal))))
 #+end_src
 
+*** riqi                                                     :Japanese:
+:PROPERTIES:
+:CREATED_TIME: [2027-01-02 Sat 17:16]
+:END:
+#+begin_quote
+Emacs frontend for the Riqi kana-kanji conversion server
+#+end_quote
+
+#+begin_src emacs-lisp
+  (setup (:package riqi)
+    (:keymap "C-j" #'riqi-dispatch
+             "C-S-j" #'riqi-inc-counter
+             "q" #'riqi-mode-disable
+             "_" (defun akirak/insert-zero-width-space ()
+                   (interactive)
+                   ;; zero-width space
+                   (insert "​")))
+
+    (set-language-info "Japanese" 'input-method 'japanese-riqi)
+
+    ;; Workaround for commands in `org-mode-map' and other maps.
+    (:when-loaded
+      (dolist (char (mapcar #'car riqi-decode-punctuation-alist))
+        (keymap-set riqi-mode-map (char-to-string char) #'riqi-self-insert-command))))
+#+end_src
 *** COMMENT ruby-end                                                           :ARCHIVE:
 :PROPERTIES:
 :CREATED_TIME: [2022-04-29 Fri 23:59]
@@ -12269,7 +12254,7 @@ If you have [[https://github.com/alphapapa/org-ql/][org-ql]] installed, you can 
 #+end_src
 
 #+RESULTS: tag-statistics
-| [[org-ql-search:tags:packages][packages]]            | 217 |
+| [[org-ql-search:tags:packages][packages]]            | 215 |
 | [[org-ql-search:tags:visual][visual]]              |  14 |
 | [[org-ql-search:tags:@extra][@extra]]              |  11 |
 | [[org-ql-search:tags:formatting][formatting]]          |  10 |
@@ -12295,7 +12280,6 @@ If you have [[https://github.com/alphapapa/org-ql/][org-ql]] installed, you can 
 | [[org-ql-search:tags:web][web]]                 |   3 |
 | [[org-ql-search:tags:structured__editing][structured__editing]] |   3 |
 | [[org-ql-search:tags:Nix][Nix]]                 |   3 |
-| [[org-ql-search:tags:Japanese][Japanese]]            |   3 |
 | [[org-ql-search:tags:profiling][profiling]]           |   2 |
 | [[org-ql-search:tags:expansion][expansion]]           |   2 |
 | [[org-ql-search:tags:diff][diff]]                |   2 |
@@ -12338,6 +12322,7 @@ If you have [[https://github.com/alphapapa/org-ql/][org-ql]] installed, you can 
 | [[org-ql-search:tags:reading][reading]]             |   1 |
 | [[org-ql-search:tags:EPUB][EPUB]]                |   1 |
 | [[org-ql-search:tags:colors][colors]]              |   1 |
+| [[org-ql-search:tags:Japanese][Japanese]]            |   1 |
 | [[org-ql-search:tags:graphics][graphics]]            |   1 |
 | [[org-ql-search:tags:media][media]]               |   1 |
 

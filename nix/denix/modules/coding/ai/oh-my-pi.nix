@@ -31,6 +31,15 @@ delib.module {
         };
 
         config = attrsOption { };
+
+        mcp = attrsOption { };
+      };
+
+      mcpServers = {
+        linear = {
+          enable = boolOption false;
+          url = strOption "https://mcp.linear.app/mcp";
+        };
       };
 
       extensions = attrsOfOption (submodule {
@@ -43,11 +52,33 @@ delib.module {
   home.ifEnabled =
     { cfg, ... }:
     let
-      inherit (pkgs.writers) writeYAML;
+      inherit (pkgs.writers) writeYAML writeJSON;
 
       hasModelConfig = cfg.settings.models.providers != { };
 
       hasConfig = cfg.settings.config != { };
+
+      presetMcpServers = {
+        linear = {
+          enable = cfg.mcpServers.linear.enable;
+          config = {
+            type = "http";
+            url = cfg.mcpServers.linear.url;
+          };
+        };
+      };
+
+      enabledMcpServers = lib.mapAttrs (_: preset: preset.config) (
+        lib.filterAttrs (_: preset: preset.enable) presetMcpServers
+      );
+
+      rawMcp = cfg.settings.mcp;
+
+      mcpServers = enabledMcpServers // (rawMcp.mcpServers or { });
+
+      mcpConfig = if mcpServers == { } then rawMcp else rawMcp // { inherit mcpServers; };
+
+      hasMcpConfig = mcpConfig != { };
     in
     {
       home.packages = [
@@ -62,6 +93,9 @@ delib.module {
         };
         ".omp/agent/config.yml" = lib.mkIf hasConfig {
           source = writeYAML "config.yml" cfg.settings.config;
+        };
+        ".omp/agent/mcp.json" = lib.mkIf hasMcpConfig {
+          source = writeJSON "mcp.json" mcpConfig;
         };
       }
       // lib.mapAttrs' (
