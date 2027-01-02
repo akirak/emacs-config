@@ -33,7 +33,7 @@
 (require 'akirak-transient)
 
 (defcustom akirak-language-input-methods
-  '((?j "Japanese" japanese-riben)
+  '((?j "Japanese" japanese-riqi)
     (?c "Chinese" rime))
   ""
   :type '(repeat (list char

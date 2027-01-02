@@ -128,22 +128,6 @@
         "type": "github"
       }
     },
-    "avy-riben": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1754209060,
-        "narHash": "sha256-Jc9IIwy9s6VoqhzhPA7hBuHS0GVtDTypZqhW5f3PxzA=",
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "rev": "99b530f96cc770ec6c7ee6bf9d0a667e6ac6449d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "type": "github"
-      }
-    },
     "beancount": {
       "flake": false,
       "locked": {
@@ -3071,22 +3055,6 @@
         "type": "github"
       }
     },
-    "riben": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1754209060,
-        "narHash": "sha256-Jc9IIwy9s6VoqhzhPA7hBuHS0GVtDTypZqhW5f3PxzA=",
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "rev": "99b530f96cc770ec6c7ee6bf9d0a667e6ac6449d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "akirak",
-        "repo": "emacs-dumb-japanese",
-        "type": "github"
-      }
-    },
     "rime": {
       "flake": false,
       "locked": {
@@ -3129,7 +3097,6 @@
         "auto-minor-mode": "auto-minor-mode",
         "auto-yasnippet": "auto-yasnippet",
         "avy": "avy",
-        "avy-riben": "avy-riben",
         "beancount": "beancount",
         "benchmark-init": "benchmark-init",
         "blamer": "blamer",
@@ -3312,7 +3279,6 @@
         "request": "request",
         "restclient": "restclient",
         "rfc-mode": "rfc-mode",
-        "riben": "riben",
         "rime": "rime",
         "riqi": "riqi",
         "s": "s",
