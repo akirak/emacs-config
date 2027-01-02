@@ -3103,6 +3103,22 @@
         "type": "github"
       }
     },
+    "riqi": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798879831,
+        "narHash": "sha256-4znIYTN6+gvU1uyTlJzXArRS/tR59BtdIZWXD8GT/jw=",
+        "owner": "akirak",
+        "repo": "riqi",
+        "rev": "a09916f0ba17a8c138d8837691835e51d77a463c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "akirak",
+        "repo": "riqi",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "aggressive-indent": "aggressive-indent",
@@ -3298,6 +3314,7 @@
         "rfc-mode": "rfc-mode",
         "riben": "riben",
         "rime": "rime",
+        "riqi": "riqi",
         "s": "s",
         "separedit": "separedit",
         "setup": "setup",

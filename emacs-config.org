@@ -10662,6 +10662,14 @@ Rime input method
               rime-popup-style 'horizontal))))
 #+end_src
 
+*** riqi
+:PROPERTIES:
+:CREATED_TIME: [2027-01-02 Sat 17:16]
+:END:
+
+#+begin_src emacs-lisp
+(setup (:package riqi))
+#+end_src
 *** COMMENT ruby-end                                                           :ARCHIVE:
 :PROPERTIES:
 :CREATED_TIME: [2022-04-29 Fri 23:59]

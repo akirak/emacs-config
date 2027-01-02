@@ -1166,6 +1166,12 @@
       repo = "emacs-rime";
       type = "github";
     };
+    riqi = {
+      flake = false;
+      owner = "akirak";
+      repo = "riqi";
+      type = "github";
+    };
     "s" = {
       flake = false;
       owner = "magnars";
